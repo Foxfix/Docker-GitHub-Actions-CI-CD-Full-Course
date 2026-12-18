@@ -1,0 +1,85 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Testing
+coverage/
+*.log
+
+# Production / Build
+dist/
+build/
+.next/
+out/
+
+# Environment variables / Secrets
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.env.prod
+.env.production
+
+# IDE / Editors
+.vscode/
+.idea/
+.claude/
+*.swp
+*.swo
+*~
+
+# Next.js / SWC
+.swc/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker
+*.pid
+*.seed
+*.pid.lock
+
+# Database
+*.sqlite
+*.sqlite3
+*.db
+postgres_data/
+
+# Cache / Temporary
+.cache/
+.temp/
+.tmp/
+
+# Terraform
+terraform/.terraform/
+terraform/terraform.tfstate
+terraform/terraform.tfstate.backup
+terraform/*.tfplan
+terraform/terraform.tfvars
+terraform/.terraformrc
+terraform/crash.log
+create_aws_user/.terraform/*
+
+# Terraform overrides
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Terraform transient lock
+.terraform.tfstate.lock.info
+
+# Terraform CLI configuration
+.terraformrc
+terraform.rc
+
+# AWS & Secrets
+.aws/
+*.pem
+*.ppk
+
+# CI/CD secrets
+.github/secrets.yml
