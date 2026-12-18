@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>503 - Service Unavailable</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .error-container {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 60px 40px;
+            max-width: 600px;
+            text-align: center;
+        }
+
+        .error-code {
+            font-size: 120px;
+            font-weight: 800;
+            color: #fa709a;
+            line-height: 1;
+            margin-bottom: 20px;
+        }
+
+        .error-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 16px;
+        }
+
+        .error-message {
+            font-size: 18px;
+            color: #718096;
+            line-height: 1.6;
+            margin-bottom: 32px;
+        }
+
+        .maintenance-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 14px 32px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: #fa709a;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #e85d89;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(250, 112, 154, 0.4);
+        }
+
+        .btn-secondary {
+            background: #edf2f7;
+            color: #4a5568;
+        }
+
+        .btn-secondary:hover {
+            background: #e2e8f0;
+            transform: translateY(-2px);
+        }
+
+        .error-details {
+            margin-top: 40px;
+            padding-top: 32px;
+            border-top: 2px solid #edf2f7;
+        }
+
+        .error-details p {
+            font-size: 14px;
+            color: #a0aec0;
+            margin: 8px 0;
+        }
+
+        .error-details strong {
+            color: #4a5568;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            background: #fed7e2;
+            color: #97266d;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-top: 16px;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .pulse {
+            animation: pulse 2s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body>
+    <div class="error-container">
+        <div class="maintenance-icon pulse">🔧</div>
+        <div class="error-code">503</div>
+        <h1 class="error-title">Service Unavailable</h1>
+        <p class="error-message">
+            We're currently performing scheduled maintenance or experiencing high traffic.
+            The service should be back online shortly.
+        </p>
+
+        <div class="status-badge">
+            🔴 MAINTENANCE IN PROGRESS
+        </div>
+
+        <div class="button-group" style="margin-top: 32px;">
+            <a href="/" class="btn btn-primary">Go to Homepage</a>
+            <button onclick="checkStatus()" class="btn btn-secondary" id="checkBtn">
+                Check Status
+            </button>
+        </div>
+
+        <div class="error-details">
+            <p><strong>Error Code:</strong> 503 Service Unavailable</p>
+            <p><strong>Time:</strong> <span id="timestamp"></span></p>
+            <p>Expected resolution: Usually within 5-10 minutes</p>
+            <p>Auto-retry in <span id="countdown">30</span> seconds</p>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('timestamp').textContent = new Date().toLocaleString();
+
+        // Auto-retry countdown
+        let countdown = 30;
+        const countdownEl = document.getElementById('countdown');
+
+        const timer = setInterval(() => {
+            countdown--;
+            countdownEl.textContent = countdown;
+
+            if (countdown <= 0) {
+                clearInterval(timer);
+                location.reload();
+            }
+        }, 1000);
+
+        function checkStatus() {
+            const btn = document.getElementById('checkBtn');
+            btn.innerHTML = 'Checking... <span class="loading-spinner"></span>';
+            btn.disabled = true;
+
+            // Try to reload after 2 seconds
+            setTimeout(() => {
+                location.reload();
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
