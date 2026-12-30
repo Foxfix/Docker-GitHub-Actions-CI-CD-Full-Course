@@ -16,9 +16,9 @@
 ## 💡 What is this?
 
 ## 🎬 YouTube 
-[![Watch Playlist](https://i.ytimg.com/vi/HaKim6axkME/maxresdefault.jpg)](https://youtu.be/HaKim6axkME)
+[![Watch Playlist](https://i.ytimg.com/vi/HaKim6axkME/maxresdefault.jpg)](https://youtu.be/E_Quqcks6BM)
 
-▶️ [Watch the full course](https://youtu.be/HaKim6axkME)
+▶️ [Watch the full course](https://youtu.be/E_Quqcks6BM)
 
 # Agile Sprint Board - Local Setup
 
